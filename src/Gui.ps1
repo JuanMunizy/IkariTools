@@ -1,4 +1,4 @@
-# Interface WinForms do Otimiza10.
+# Interface WinForms do Ikari Tools.
 # Layout deterministico com TableLayoutPanel, paleta sobria e icones do Windows.
 
 function Update-OtimizaGuiStatus {
@@ -151,12 +151,12 @@ function Set-OtimizaCardStyle {
     }.GetNewClosure())
 }
 
-function Show-Otimiza10Gui {
+function Show-IkariToolsGui {
     Add-Type -AssemblyName System.Windows.Forms
     Add-Type -AssemblyName System.Drawing
     [System.Windows.Forms.Application]::EnableVisualStyles()
 
-    $uiExceptionLog = Join-Path $env:TEMP 'otimiza10-ui-exception.txt'
+    $uiExceptionLog = Join-Path $env:TEMP 'ikaritools-ui-exception.txt'
     [System.Windows.Forms.Application]::add_ThreadException({
         param($sender, $eventArgs)
         $details = $eventArgs.Exception.ToString()
@@ -179,7 +179,7 @@ function Show-Otimiza10Gui {
     $dangerHover = [System.Drawing.Color]::FromArgb(64, 48, 50)
 
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = 'Otimiza10 - Windows 10'
+    $form.Text = 'Ikari Tools - Windows 10'
     $form.ClientSize = New-Object System.Drawing.Size(1180, 760)
     $form.MinimumSize = New-Object System.Drawing.Size(1120, 700)
     $form.StartPosition = 'CenterScreen'
@@ -230,7 +230,7 @@ function Show-Otimiza10Gui {
     $header.Controls.Add($mark)
 
     $title = New-Object System.Windows.Forms.Label
-    $title.Text = 'Otimiza10'
+    $title.Text = 'Ikari Tools'
     $title.Font = New-Object System.Drawing.Font('Segoe UI', 15, [System.Drawing.FontStyle]::Bold)
     $title.ForeColor = $text
     $title.AutoSize = $true
@@ -841,7 +841,7 @@ function Show-Otimiza10Gui {
     $applyButton.Add_Click({
         $selectedIds = @($selectedState.Keys | Where-Object { $selectedState[$_] -eq $true })
         if ($selectedIds.Count -eq 0) {
-            [System.Windows.Forms.MessageBox]::Show('Selecione ao menos um ajuste.', 'Otimiza10')
+            [System.Windows.Forms.MessageBox]::Show('Selecione ao menos um ajuste.', 'Ikari Tools')
             return
         }
         $selectedTweaks = @($allTweaks | Where-Object { $selectedIds -contains $_.Id })
@@ -862,20 +862,20 @@ function Show-Otimiza10Gui {
             Write-Log 'ponto de restauracao ignorado (opcao desmarcada)' 'WARN'
         }
         Invoke-Tweaks -Ids $selectedIds | Out-Null
-        [System.Windows.Forms.MessageBox]::Show('Concluido. Veja o log.', 'Otimiza10')
+        [System.Windows.Forms.MessageBox]::Show('Concluido. Veja o log.', 'Ikari Tools')
     }.GetNewClosure())
 
     $restorePointButton.Add_Click({
         New-OtimizaRestorePoint | Out-Null
-        [System.Windows.Forms.MessageBox]::Show('Ponto de restauracao solicitado. Veja o log para o resultado.', 'Otimiza10')
+        [System.Windows.Forms.MessageBox]::Show('Ponto de restauracao solicitado. Veja o log para o resultado.', 'Ikari Tools')
     }.GetNewClosure())
 
     $restoreButton.Add_Click({
         $answer = [System.Windows.Forms.MessageBox]::Show(
-            'Restaurar tudo que o Otimiza10 alterou?', 'Restaurar', 'YesNo', 'Warning')
+            'Restaurar tudo que o Ikari Tools alterou?', 'Restaurar', 'YesNo', 'Warning')
         if ($answer -eq 'Yes') {
             Restore-All
-            [System.Windows.Forms.MessageBox]::Show('Restauracao concluida. Reinicie para aplicar tudo.', 'Otimiza10')
+            [System.Windows.Forms.MessageBox]::Show('Restauracao concluida. Reinicie para aplicar tudo.', 'Ikari Tools')
         }
     }.GetNewClosure())
 

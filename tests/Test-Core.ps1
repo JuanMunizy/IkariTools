@@ -5,13 +5,13 @@ $root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $root 'src\Tweaks.ps1')
 . (Join-Path $root 'src\Engine.ps1')
 
-$testState = Join-Path $env:TEMP 'otimiza10-test-state.json'
+$testState = Join-Path $env:TEMP 'IkariTools-test-state.json'
 $script:StatePath = $testState
 $script:State = $null
 Remove-Item -LiteralPath $testState -Force -ErrorAction SilentlyContinue
 Initialize-State
 
-$testPath = 'HKCU:\Software\Otimiza10Test'
+$testPath = 'HKCU:\Software\IkariToolsTest'
 Remove-Item -LiteralPath $testPath -Recurse -Force -ErrorAction SilentlyContinue
 
 Set-RegValue -Path $testPath -Name 'Foo' -Value 1 -Type DWord

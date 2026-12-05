@@ -1,14 +1,14 @@
-# Otimiza10 - aplicativo de otimizacao para Windows 10.
-# Este arquivo e iniciado pelo atalho instalado (Otimiza10.exe), que abre a GUI
+# IkariTools - aplicativo de otimizacao para Windows 10.
+# Este arquivo e iniciado pelo atalho instalado (IkariTools.exe), que abre a GUI
 # sem console. Os modos extras abaixo existem apenas para desenvolvimento e
 # testes; o usuario final nao precisa deles.
 #
 # Desenvolvimento:
-#   powershell -ExecutionPolicy Bypass -File Otimiza10.ps1                (GUI)
-#   powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode List
-#   powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode Status
-#   powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode Apply -Preset Balanced
-#   powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode Restore
+#   powershell -ExecutionPolicy Bypass -File IkariTools.ps1                (GUI)
+#   powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode List
+#   powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode Status
+#   powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode Apply -Preset Balanced
+#   powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode Restore
 
 [CmdletBinding()]
 param(
@@ -82,6 +82,6 @@ switch ($Mode) {
     }
     'Gui' {
         . (Join-Path $root 'src\Gui.ps1')
-        Show-Otimiza10Gui
+        Show-IkariToolsGui
     }
 }

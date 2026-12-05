@@ -1,4 +1,4 @@
-# Gera dist\Otimiza10-Setup-1.0.0.exe (instalador NSIS).
+# Gera dist\IkariTools-Setup-1.1.0.exe (instalador NSIS).
 #
 # Uso (apenas para desenvolvimento):
 #   powershell -ExecutionPolicy Bypass -File tools\Build-Installer.ps1
@@ -16,9 +16,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist'
 $installerDir = Join-Path $root 'installer'
-$appExe = Join-Path $dist 'Otimiza10.exe'
-$version = '1.0.0'
-$setupExe = Join-Path $dist "Otimiza10-Setup-$version.exe"
+$appExe = Join-Path $dist 'IkariTools.exe'
+$version = '1.1.0'
+$setupExe = Join-Path $dist "IkariTools-Setup-$version.exe"
 $buildTools = Join-Path $root 'tools\buildtools'
 
 New-Item -ItemType Directory -Path $dist -Force | Out-Null
@@ -57,7 +57,7 @@ function Install-Nsis {
 
 if (-not $SkipApp) {
     if ($RebuildApp -or -not (Test-Path -LiteralPath $appExe)) {
-        Write-Output 'gerando o aplicativo (Otimiza10.exe)...'
+        Write-Output 'gerando o aplicativo (IkariTools.exe)...'
         & (Join-Path $root 'tools\Build-Exe.ps1')
         if ($LASTEXITCODE -ne 0) { throw "Build-Exe falhou com codigo $LASTEXITCODE" }
     }
@@ -82,7 +82,7 @@ if (Test-Path -LiteralPath $setupExe) {
 Write-Output "compilando instalador com $makensis"
 Push-Location $installerDir
 try {
-    & $makensis /V2 'Otimiza10.nsi'
+    & $makensis /V2 'IkariTools.nsi'
     $exitCode = $LASTEXITCODE
 }
 finally {

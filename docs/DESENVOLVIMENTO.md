@@ -1,25 +1,25 @@
 # Desenvolvimento
 
-Este documento é para quem vai alterar o Otimiza10. O usuário final não precisa
+Este documento é para quem vai alterar o Ikari Tools. O usuário final não precisa
 de nada aqui: ele apenas executa o instalador.
 
 ## Arquitetura
 
 | Arquivo | Papel |
 |---|---|
-| `Otimiza10.ps1` | Entrada do app: elevação e modos internos |
+| `IkariTools.ps1` | Entrada do app: elevação e modos internos |
 | `src\Common.ps1` | Log, estado, backup e helpers de registro/serviço/tarefa |
 | `src\Tweaks.ps1` | Catálogo de ajustes (`Apply` / `Undo`) |
 | `src\Engine.ps1` | Presets, aplicar, restaurar e status |
 | `src\Gui.ps1` | Interface WinForms |
-| `installer\Otimiza10.nsi` | Script do instalador NSIS |
-| `tools\Build-Exe.ps1` | Gera `dist\Otimiza10.exe` (launcher C# + scripts embutidos) |
-| `tools\Build-Installer.ps1` | Gera `dist\Otimiza10-Setup-1.0.0.exe` |
-| `tools\New-Icon.ps1` | Gera `assets\otimiza10.ico` |
-| `assets\otimiza10.ico` | Ícone compartilhado (app e instalador) |
+| `installer\IkariTools.nsi` | Script do instalador NSIS |
+| `tools\Build-Exe.ps1` | Gera `dist\IkariTools.exe` (launcher C# + scripts embutidos) |
+| `tools\Build-Installer.ps1` | Gera `dist\IkariTools-Setup-1.1.0.exe` |
+| `tools\New-Icon.ps1` | Gera `assets\ikaritools.ico` |
+| `assets\ikaritools.ico` | Ícone compartilhado (app e instalador) |
 
-O `Otimiza10.exe` é um launcher C# (win-exe, sem console) que embute os `.ps1`
-como recursos, extrai em `%LOCALAPPDATA%\Otimiza10\app` e inicia o PowerShell
+O `IkariTools.exe` é um launcher C# (win-exe, sem console) que embute os `.ps1`
+como recursos, extrai em `%LOCALAPPDATA%\IkariTools\app` e inicia o PowerShell
 escondido. O instalador NSIS copia esse exe e cria atalhos, desinstalador e a
 entrada em Aplicativos e recursos.
 
@@ -42,8 +42,8 @@ powershell -ExecutionPolicy Bypass -File tools\Build-Installer.ps1 -SkipApp
 Saídas:
 
 ```
-dist\Otimiza10.exe
-dist\Otimiza10-Setup-1.0.0.exe
+dist\IkariTools.exe
+dist\IkariTools-Setup-1.1.0.exe
 ```
 
 `dist/`, `tools/nsis/` e `tools/buildtools/` são ignorados pelo git.
@@ -67,10 +67,10 @@ O app sempre abre a GUI quando iniciado normalmente. Os modos abaixo existem
 apenas para manutenção:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode List -NoElevate
-powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode Status -NoElevate
-powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode Apply -Preset Safe -DryRun -NoElevate
-powershell -ExecutionPolicy Bypass -File Otimiza10.ps1 -Mode Restore
+powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode List -NoElevate
+powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode Status -NoElevate
+powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode Apply -Preset Safe -DryRun -NoElevate
+powershell -ExecutionPolicy Bypass -File IkariTools.ps1 -Mode Restore
 ```
 
 `-DryRun` não altera nada. Sem `-DryRun`, os ajustes são aplicados de verdade

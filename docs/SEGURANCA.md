@@ -1,6 +1,6 @@
 # Segurança e riscos
 
-O Otimiza10 tenta ser agressivo sem sacrificar segurança básica. Ainda assim,
+O Ikari Tools tenta ser agressivo sem sacrificar segurança básica. Ainda assim,
 "extremo" significa mudanças que podem afetar funcionalidades.
 
 ## O que nunca é alterado
@@ -16,7 +16,7 @@ O Otimiza10 tenta ser agressivo sem sacrificar segurança básica. Ainda assim,
 ## Backup e reversão
 
 Antes de cada alteração, o aplicativo registra em `state.json` (na pasta
-`%LOCALAPPDATA%\Otimiza10\app`):
+`%LOCALAPPDATA%\IkariTools\app`):
 
 - valor antigo de cada registro;
 - tipo do valor;
@@ -67,7 +67,7 @@ Se quiser garantia total, crie um ponto manualmente antes.
 
 ## Recomendação
 
-1. Instale e abra o Otimiza10.
+1. Instale e abra o Ikari Tools.
 2. Aplique o preset Seguro.
 3. Reinicie e observe alguns dias.
 4. Só então use o Equilibrado/Extremo.
@@ -76,6 +76,6 @@ Se quiser garantia total, crie um ponto manualmente antes.
 ## Desinstalação
 
 O desinstalador remove o programa e os atalhos. Ele pergunta se os backups,
-logs e configurações em `%LOCALAPPDATA%\Otimiza10` também devem ser apagados.
+logs e configurações em `%LOCALAPPDATA%\IkariTools` também devem ser apagados.
 Se você quiser manter a possibilidade de restaurar ajustes depois de
 reinstalar, responda que **não**.

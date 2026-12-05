@@ -1,4 +1,4 @@
-# Otimiza10
+# Ikari Tools
 
 Aplicativo **instalável** para Windows 10, com interface gráfica, presets de
 otimização, backup automático e restauração.
@@ -11,29 +11,30 @@ por janelas e botões.
 Execute o instalador:
 
 ```
-dist\Otimiza10-Setup-1.0.0.exe
+dist\IkariTools-Setup-1.1.0.exe
 ```
 
 O assistente instala o programa **para o seu usuário** (sem exigir
 administrador para instalar) em:
 
 ```
-%LOCALAPPDATA%\Programs\Otimiza10
+%LOCALAPPDATA%\Programs\IkariTools
 ```
 
 Ele cria:
 
-- atalho no **Menu Iniciar** (pasta Otimiza10);
+- atalho no **Menu Iniciar** (pasta Ikari Tools);
 - atalho opcional na **Área de Trabalho**;
 - entrada em **Aplicativos e recursos** (Configurações → Aplicativos);
 - desinstalador próprio.
 
-Ao abrir o Otimiza10, o Windows pede **administrador (UAC)**. Isso é necessário
-porque alguns ajustes alteram serviços e o registro do sistema (`HKLM`).
+Ao abrir o Ikari Tools, o Windows pede **administrador (UAC)**. Isso é
+necessário porque alguns ajustes alteram serviços e o registro do sistema
+(`HKLM`).
 
 ## Como usar
 
-1. Abra o Otimiza10 pelo Menu Iniciar ou pelo atalho da Área de Trabalho.
+1. Abra o Ikari Tools pelo Menu Iniciar ou pelo atalho da Área de Trabalho.
 2. Escolha uma categoria à esquerda ou use a busca.
 3. Marque os ajustes ou clique em um preset (**Seguro**, **Equilibrado** ou
    **Extremo**).
@@ -49,8 +50,8 @@ aos logs e ao backup.
 
 | O quê | Caminho |
 |---|---|
-| Programa instalado | `%LOCALAPPDATA%\Programs\Otimiza10` |
-| Backup, logs e estado | `%LOCALAPPDATA%\Otimiza10\app` |
+| Programa instalado | `%LOCALAPPDATA%\Programs\IkariTools` |
+| Backup, logs e estado | `%LOCALAPPDATA%\IkariTools\app` |
 | Atalhos | Menu Iniciar e Área de Trabalho |
 
 O arquivo `state.json` é o que permite desfazer os ajustes. Não apague essa
@@ -60,12 +61,12 @@ pasta se quiser manter o histórico de restauração.
 
 Você pode desinstalar de duas formas:
 
-- **Configurações → Aplicativos → Aplicativos e recursos → Otimiza10 →
+- **Configurações → Aplicativos → Aplicativos e recursos → Ikari Tools →
   Desinstalar**; ou
-- **Menu Iniciar → Otimiza10 → Desinstalar Otimiza10**.
+- **Menu Iniciar → Ikari Tools → Desinstalar Ikari Tools**.
 
 O desinstalador remove o programa e os atalhos. Ele também pergunta se você
-quer apagar os backups e logs em `%LOCALAPPDATA%\Otimiza10`.
+quer apagar os backups e logs em `%LOCALAPPDATA%\IkariTools`.
 
 ## Presets
 
@@ -101,7 +102,7 @@ Veja `docs/SEGURANCA.md` para os riscos por categoria.
 ## Estrutura do projeto
 
 ```
-otimiza10/
+ikari-tools/
 ├─ installer/              # script do instalador (NSIS)
 ├─ assets/                 # ícone do aplicativo
 ├─ src/                    # motor e interface
@@ -109,7 +110,7 @@ otimiza10/
 │  ├─ Tweaks.ps1
 │  ├─ Engine.ps1
 │  └─ Gui.ps1
-├─ Otimiza10.ps1           # arquivo executado pelo aplicativo
+├─ IkariTools.ps1          # arquivo executado pelo aplicativo
 ├─ tests/                  # testes automatizados
 ├─ tools/                  # build do app, instalador e ícone
 ├─ docs/                   # segurança e desenvolvimento

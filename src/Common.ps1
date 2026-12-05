@@ -1,11 +1,11 @@
-# Otimiza10 - funcoes comuns, backup e log.
+# Ikari Tools - funcoes comuns, backup e log.
 # Nao desativa Defender, Windows Update, firewall ou aliases de seguranca.
 
 $script:Root = Split-Path -Parent $PSScriptRoot
 $script:StatePath = Join-Path $script:Root 'state.json'
 $script:LogDir = Join-Path $script:Root 'logs'
 $script:BackupDir = Join-Path $script:Root 'backups'
-$script:LogPath = Join-Path $script:LogDir ("otimiza10-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$script:LogPath = Join-Path $script:LogDir ("ikaritools-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
 $script:GuiLog = $null
 $script:State = $null
 
@@ -270,7 +270,7 @@ function Restore-PowerPlan {
         powercfg /delete $created 2>&1 | Out-Null
         $script:State.power.Remove('ultimateGuid')
         $script:State.power.Remove('createdUltimate')
-        Write-Log 'plano Ultimate criado pelo Otimiza10 removido' 'OK'
+        Write-Log 'plano Ultimate criado pelo Ikari Tools removido' 'OK'
     }
     Save-State
 }
@@ -278,7 +278,7 @@ function Restore-PowerPlan {
 function New-OtimizaRestorePoint {
     try {
         Enable-ComputerRestore -Drive "$env:SystemDrive\" -ErrorAction Stop
-        Checkpoint-Computer -Description 'Otimiza10' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop
+        Checkpoint-Computer -Description 'Ikari Tools' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop
         Write-Log 'ponto de restauracao criado' 'OK'
         return $true
     }

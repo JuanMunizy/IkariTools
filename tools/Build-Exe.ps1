@@ -1,10 +1,10 @@
-# Gera dist\Otimiza10.exe usando o compilador C# que ja vem no Windows.
+# Gera dist\IkariTools.exe usando o compilador C# que ja vem no Windows.
 # Sem modulos externos, sem instalacao.
 #
 # Uso:
 #   powershell -ExecutionPolicy Bypass -File tools\Build-Exe.ps1
 #
-# O .exe embute os .ps1 (extraidos em %LOCALAPPDATA%\Otimiza10\app) e inicia
+# O .exe embute os .ps1 (extraidos em %LOCALAPPDATA%\IkariTools\app) e inicia
 # o PowerShell escondido. O proprio script pede elevacao quando necessario.
 
 [CmdletBinding()]
@@ -15,10 +15,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist'
-$outExe = Join-Path $dist 'Otimiza10.exe'
-$tempDir = Join-Path $env:TEMP 'otimiza10-build'
-$csPath = Join-Path $tempDir 'Otimiza10Launcher.cs'
-$iconPath = Join-Path $root 'assets\otimiza10.ico'
+$outExe = Join-Path $dist 'IkariTools.exe'
+$tempDir = Join-Path $env:TEMP 'ikaritools-build'
+$csPath = Join-Path $tempDir 'IkariToolsLauncher.cs'
+$iconPath = Join-Path $root 'assets\ikaritools.ico'
 
 New-Item -ItemType Directory -Path $dist -Force | Out-Null
 if (Test-Path -LiteralPath $tempDir) { Remove-Item -LiteralPath $tempDir -Recurse -Force }
@@ -40,7 +40,7 @@ if (-not $csc) {
 # Arquivos embutidos: nome do recurso => caminho relativo no app
 # ----------------------------------------------------------------------
 $payload = @(
-    @{ Resource = 'payload.Otimiza10.ps1'; Path = 'Otimiza10.ps1' },
+    @{ Resource = 'payload.IkariTools.ps1'; Path = 'IkariTools.ps1' },
     @{ Resource = 'payload.src.Common.ps1'; Path = 'src\Common.ps1' },
     @{ Resource = 'payload.src.Tweaks.ps1'; Path = 'src\Tweaks.ps1' },
     @{ Resource = 'payload.src.Engine.ps1'; Path = 'src\Engine.ps1' },
@@ -52,7 +52,7 @@ foreach ($item in $payload) {
 }
 
 # ----------------------------------------------------------------------
-# Icone compartilhado (assets\otimiza10.ico)
+# Icone compartilhado (assets\ikaritools.ico)
 # ----------------------------------------------------------------------
 if (-not $NoIcon -and -not (Test-Path -LiteralPath $iconPath)) {
     try {
@@ -75,18 +75,18 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 
-[assembly: AssemblyTitle("Otimiza10")]
-[assembly: AssemblyProduct("Otimiza10")]
+[assembly: AssemblyTitle("Ikari Tools")]
+[assembly: AssemblyProduct("Ikari Tools")]
 [assembly: AssemblyDescription("Otimizador para Windows 10 com backup e reversao")]
-[assembly: AssemblyCompany("Otimiza10")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyCompany("Ikari Tools")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 class Program
 {
     static readonly Dictionary<string, string> Files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
-        { "payload.Otimiza10.ps1", "Otimiza10.ps1" },
+        { "payload.IkariTools.ps1", "IkariTools.ps1" },
         { "payload.src.Common.ps1", @"src\Common.ps1" },
         { "payload.src.Tweaks.ps1", @"src\Tweaks.ps1" },
         { "payload.src.Engine.ps1", @"src\Engine.ps1" },
@@ -95,7 +95,7 @@ class Program
 
     static int Main(string[] args)
     {
-        string dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Otimiza10");
+        string dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "IkariTools");
         string appDir = Path.Combine(dataDir, "app");
         string errorLog = Path.Combine(dataDir, "launcher-error.txt");
 
@@ -131,7 +131,7 @@ class Program
                 powershell = "powershell.exe";
             }
 
-            string scriptPath = Path.Combine(appDir, "Otimiza10.ps1");
+            string scriptPath = Path.Combine(appDir, "IkariTools.ps1");
             List<string> arguments = new List<string>
             {
                 "-NoProfile",
@@ -209,4 +209,4 @@ Write-Output ("OK: {0}" -f $info.FullName)
 Write-Output ("Tamanho: {0:N0} bytes" -f $info.Length)
 Write-Output ''
 Write-Output 'Execute com duplo clique. O UAC sera solicitado para aplicar ajustes.'
-Write-Output 'Dados/backup/logs ficam em %LOCALAPPDATA%\Otimiza10\app.'
+Write-Output 'Dados/backup/logs ficam em %LOCALAPPDATA%\IkariTools\app.'

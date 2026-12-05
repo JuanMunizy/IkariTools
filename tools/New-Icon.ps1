@@ -1,4 +1,4 @@
-# Gera assets\otimiza10.ico (ICO classico com frames BMP 32-bit).
+# Gera assets\ikaritools.ico (BMP nos frames pequenos e PNG nos grandes).
 # Compativel com Windows, csc /win32icon e NSIS.
 
 [CmdletBinding()]
@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if (-not $Path) {
-    $Path = Join-Path (Split-Path -Parent $PSScriptRoot) 'assets\otimiza10.ico'
+    $Path = Join-Path (Split-Path -Parent $PSScriptRoot) 'assets\ikaritools.ico'
 }
 $folder = Split-Path -Parent $Path
 if ($folder -and -not (Test-Path -LiteralPath $folder)) {

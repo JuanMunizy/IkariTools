@@ -126,7 +126,7 @@ function Show-Status {
     $svc = if ($script:State) { $script:State.services.Count } else { 0 }
     $tsk = if ($script:State) { $script:State.tasks.Count } else { 0 }
 
-    Write-Host 'Otimiza10 - status' -ForegroundColor Cyan
+    Write-Host 'Ikari Tools - status' -ForegroundColor Cyan
     Write-Host ("Windows : {0} {1}" -f $os.Caption, $os.Version)
     Write-Host ("Admin   : {0}" -f $(if ($isAdmin) { 'SIM' } else { 'NAO (alguns ajustes vao falhar)' }))
     Write-Host ("Backup  : {0} registro(s), {1} servico(s), {2} tarefa(s)" -f $reg, $svc, $tsk)
