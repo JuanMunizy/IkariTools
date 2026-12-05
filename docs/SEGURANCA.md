@@ -15,7 +15,8 @@ O Otimiza10 tenta ser agressivo sem sacrificar segurança básica. Ainda assim,
 
 ## Backup e reversão
 
-Antes de cada alteração, o helper registra em `state.json`:
+Antes de cada alteração, o aplicativo registra em `state.json` (na pasta
+`%LOCALAPPDATA%\Otimiza10\app`):
 
 - valor antigo de cada registro;
 - tipo do valor;
@@ -53,8 +54,8 @@ precisam ser marcados manualmente. Feche programas antes de limpar `%TEMP%`.
 
 ## Ponto de restauração
 
-A GUI tenta criar um ponto antes de aplicar quando a opção **Criar ponto de
-restauração antes de aplicar** está marcada (padrão). Se você desmarcar, o
+O aplicativo tenta criar um ponto antes de aplicar quando a opção **Criar ponto
+de restauração antes de aplicar** está marcada (padrão). Se você desmarcar, o
 backup em `state.json` continua sendo feito. O ponto pode falhar se:
 
 - o System Restore estiver desativado;
@@ -66,8 +67,15 @@ Se quiser garantia total, crie um ponto manualmente antes.
 
 ## Recomendação
 
-1. Teste primeiro com `-DryRun`.
+1. Instale e abra o Otimiza10.
 2. Aplique o preset Seguro.
 3. Reinicie e observe alguns dias.
 4. Só então use o Equilibrado/Extremo.
 5. Anote o que mudou e use **Restaurar tudo** se algo quebrar.
+
+## Desinstalação
+
+O desinstalador remove o programa e os atalhos. Ele pergunta se os backups,
+logs e configurações em `%LOCALAPPDATA%\Otimiza10` também devem ser apagados.
+Se você quiser manter a possibilidade de restaurar ajustes depois de
+reinstalar, responda que **não**.

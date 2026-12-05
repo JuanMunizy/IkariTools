@@ -18,7 +18,7 @@ $dist = Join-Path $root 'dist'
 $outExe = Join-Path $dist 'Otimiza10.exe'
 $tempDir = Join-Path $env:TEMP 'otimiza10-build'
 $csPath = Join-Path $tempDir 'Otimiza10Launcher.cs'
-$iconPath = Join-Path $tempDir 'otimiza10.ico'
+$iconPath = Join-Path $root 'assets\otimiza10.ico'
 
 New-Item -ItemType Directory -Path $dist -Force | Out-Null
 if (Test-Path -LiteralPath $tempDir) { Remove-Item -LiteralPath $tempDir -Recurse -Force }
@@ -52,86 +52,18 @@ foreach ($item in $payload) {
 }
 
 # ----------------------------------------------------------------------
-# Icone (opcional). Frames PNG montados manualmente no formato ICO.
+# Icone compartilhado (assets\otimiza10.ico)
 # ----------------------------------------------------------------------
-if (-not $NoIcon) {
+if (-not $NoIcon -and -not (Test-Path -LiteralPath $iconPath)) {
     try {
-        Add-Type -AssemblyName System.Drawing
-        $sizes = @(16, 24, 32, 48, 64, 128, 256)
-        $entries = New-Object System.Collections.ArrayList
-
-        foreach ($size in $sizes) {
-            $bmp = New-Object System.Drawing.Bitmap($size, $size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
-            $graphics = [System.Drawing.Graphics]::FromImage($bmp)
-            $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-            $graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAlias
-            $graphics.Clear([System.Drawing.Color]::Transparent)
-
-            $inset = [Math]::Max(1, [int]($size * 0.05))
-            $rectSize = $size - ($inset * 2)
-            $radius = [Math]::Max(2, [int]($size * 0.22))
-            $diameter = $radius * 2
-            $path = New-Object System.Drawing.Drawing2D.GraphicsPath
-            $path.AddArc($inset, $inset, $diameter, $diameter, 180, 90)
-            $path.AddArc(($inset + $rectSize - $diameter), $inset, $diameter, $diameter, 270, 90)
-            $path.AddArc(($inset + $rectSize - $diameter), ($inset + $rectSize - $diameter), $diameter, $diameter, 0, 90)
-            $path.AddArc($inset, ($inset + $rectSize - $diameter), $diameter, $diameter, 90, 90)
-            $path.CloseFigure()
-            $brush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(59, 130, 246))
-            $graphics.FillPath($brush, $path)
-            $brush.Dispose()
-            $path.Dispose()
-
-            $glyph = [string][char]0xE945
-            $font = New-Object System.Drawing.Font('Segoe MDL2 Assets', [float]($size * 0.5), [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
-            $format = New-Object System.Drawing.StringFormat
-            $format.Alignment = 'Center'
-            $format.LineAlignment = 'Center'
-            $textBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
-            $rectF = New-Object System.Drawing.RectangleF(0, 0, $size, $size)
-            $graphics.DrawString($glyph, $font, $textBrush, $rectF, $format)
-            $textBrush.Dispose()
-            $font.Dispose()
-            $format.Dispose()
-            $graphics.Dispose()
-
-            $stream = New-Object System.IO.MemoryStream
-            $bmp.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
-            $bmp.Dispose()
-            [void]$entries.Add([pscustomobject]@{ Size = $size; Bytes = $stream.ToArray() })
-            $stream.Dispose()
-        }
-
-        $icoStream = New-Object System.IO.MemoryStream
-        $writer = New-Object System.IO.BinaryWriter($icoStream)
-        $writer.Write([UInt16]0)
-        $writer.Write([UInt16]1)
-        $writer.Write([UInt16]$entries.Count)
-        $offset = 6 + (16 * $entries.Count)
-        foreach ($entry in $entries) {
-            $dimension = if ($entry.Size -ge 256) { 0 } else { $entry.Size }
-            $writer.Write([byte]$dimension)
-            $writer.Write([byte]$dimension)
-            $writer.Write([byte]0)
-            $writer.Write([byte]0)
-            $writer.Write([UInt16]1)
-            $writer.Write([UInt16]32)
-            $writer.Write([UInt32]$entry.Bytes.Length)
-            $writer.Write([UInt32]$offset)
-            $offset += $entry.Bytes.Length
-        }
-        foreach ($entry in $entries) { $writer.Write($entry.Bytes) }
-        $writer.Flush()
-        [System.IO.File]::WriteAllBytes($iconPath, $icoStream.ToArray())
-        $writer.Dispose()
-        $icoStream.Dispose()
+        & (Join-Path $root 'tools\New-Icon.ps1') -Path $iconPath | Out-Null
         Write-Output 'icone gerado'
     }
     catch {
         Write-Output "aviso: nao foi possivel gerar o icone ($($_.Exception.Message)); seguindo sem icone"
-        $NoIcon = $true
     }
 }
+if (-not (Test-Path -LiteralPath $iconPath)) { $NoIcon = $true }
 
 # ----------------------------------------------------------------------
 # Codigo C# do lancador
