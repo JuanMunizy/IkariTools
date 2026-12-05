@@ -53,6 +53,11 @@ VIAddVersionKey /LANG=0 "LegalCopyright" "MIT"
 !define MUI_ICON "${APP_ROOT}\assets\ikaritools.ico"
 !define MUI_UNICON "${APP_ROOT}\assets\ikaritools.ico"
 !define MUI_ABORTWARNING
+!define MUI_WELCOMEFINISHPAGE_BITMAP "${APP_ROOT}\installer\art\welcome.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "${APP_ROOT}\installer\art\welcome.bmp"
+!define MUI_HEADERIMAGE
+!define MUI_HEADERIMAGE_BITMAP "${APP_ROOT}\installer\art\header.bmp"
+!define MUI_HEADERIMAGE_RIGHT
 !define MUI_WELCOMEPAGE_TITLE "Instalar o ${APP_NAME}"
 !define MUI_WELCOMEPAGE_TEXT "${APP_NAME} e um aplicativo com interface grafica para Windows 10, com presets de otimizacao e backup automatico.$\r$\n$\r$\nO assistente instala o programa para o seu usuario e cria os atalhos. Nenhum ajuste no sistema e aplicado agora: voce escolhe isso dentro do programa."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APP_EXE}"

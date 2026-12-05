@@ -79,6 +79,10 @@ if (Test-Path -LiteralPath $setupExe) {
     Remove-Item -LiteralPath $setupExe -Force
 }
 
+Write-Output 'gerando arte do instalador...'
+& (Join-Path $PSHOME 'powershell.exe') -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'tools\New-InstallerArt.ps1')
+if ($LASTEXITCODE -ne 0) { throw "New-InstallerArt falhou com codigo $LASTEXITCODE" }
+
 Write-Output "compilando instalador com $makensis"
 Push-Location $installerDir
 try {

@@ -1,5 +1,9 @@
 # Ikari Tools
 
+<p align="center">
+  <img src="assets/ikari-tools.png" alt="Ikari Tools" width="360">
+</p>
+
 Aplicativo **instalável** para Windows 10, com interface gráfica, presets de
 otimização, backup automático e restauração.
 
