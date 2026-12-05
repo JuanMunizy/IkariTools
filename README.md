@@ -6,13 +6,14 @@ código e com foco em **backup e reversão**.
 
 ## O que ele faz
 
-- GUI com categorias, descrição e nível de risco de cada ajuste.
+- GUI com categorias, busca, descrição e nível de risco de cada ajuste.
 - Presets **Seguro**, **Equilibrado** e **Extremo**.
 - Aplica ajustes de performance, privacidade, serviços, rede e limpeza.
 - Salva o estado anterior em `state.json` antes de alterar.
 - Restaura tudo com um clique/botão.
-- Gera log em `logs/` e tenta criar ponto de restauração antes de aplicar.
+- Gera log em `logs/` e permite escolher se cria ponto de restauração antes.
 - Modo CLI para automação e testes.
+- Opção de executável `.exe` gerado localmente (sem instalar nada).
 
 ## Requisitos
 
@@ -20,8 +21,34 @@ código e com foco em **backup e reversão**.
 - PowerShell 5.1 (já vem no Windows).
 - Administrador para ajustes em `HKLM` e serviços. A GUI pede elevação via UAC.
 - Sem instalação, sem dependências externas.
+- Para gerar o `.exe`: .NET Framework 4.x (já vem no Windows 10).
 
 ## Como usar
+
+### Executável (recomendado)
+
+Rode uma vez:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\Build-Exe.ps1
+```
+
+Isso gera:
+
+```
+dist\Otimiza10.exe
+```
+
+Dê duplo clique. O Windows vai pedir **UAC** (o programa precisa de admin para
+`HKLM` e serviços). Os scripts são extraídos para
+`%LOCALAPPDATA%\Otimiza10\app`, onde também ficam `state.json`, `logs` e
+`backups` — assim o backup sobrevive a atualizações do `.exe`.
+
+> O `.exe` é um launcher nativo que roda o PowerShell embutido. Por não ser
+> assinado digitalmente, o SmartScreen/antivírus pode avisar na primeira
+> execução. O código-fonte está todo em `Otimiza10.ps1` e `src\`.
+
+### Direto pelo PowerShell
 
 Duplo clique em `Executar.cmd` ou:
 
@@ -31,10 +58,11 @@ powershell -ExecutionPolicy Bypass -File Otimiza10.ps1
 
 Na GUI:
 
-1. Escolha uma categoria à esquerda.
+1. Escolha uma categoria à esquerda ou digite na busca.
 2. Marque os ajustes ou clique em um preset.
-3. Clique em **Aplicar selecionados**.
-4. Para voltar atrás, clique em **Restaurar tudo**.
+3. Escolha se quer criar ponto de restauração antes de aplicar.
+4. Clique em **Aplicar selecionados**.
+5. Para voltar atrás, clique em **Restaurar tudo**.
 
 ### CLI
 
@@ -98,9 +126,13 @@ otimiza10/
 │  ├─ Tweaks.ps1          # catálogo de ajustes
 │  ├─ Engine.ps1          # presets, aplicar, restaurar, status
 │  └─ Gui.ps1             # interface WinForms
+├─ tools/
+│  └─ Build-Exe.ps1       # gera dist\Otimiza10.exe com o csc do Windows
 ├─ tests/
 │  ├─ Test-Parser.ps1     # valida sintaxe de todos os .ps1
-│  └─ Test-Core.ps1       # testa backup/restore e presets
+│  ├─ Test-Core.ps1       # testa backup/restore e presets
+│  └─ Test-Gui.ps1        # testa filtro de categorias/busca sem abrir a GUI
+├─ dist/                  # Otimiza10.exe gerado (ignorado no git)
 ├─ docs/SEGURANCA.md
 ├─ logs/                  # gerado em runtime (ignorado no git)
 ├─ backups/               # reservado para exportações
@@ -112,10 +144,12 @@ otimiza10/
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests\Test-Parser.ps1
 powershell -ExecutionPolicy Bypass -File tests\Test-Core.ps1
+powershell -ExecutionPolicy Bypass -File tests\Test-Gui.ps1
 ```
 
 `Test-Core` usa uma chave descartável em `HKCU:\Software\Otimiza10Test` e um
-`state.json` temporário no `%TEMP%`; nada do sistema fica alterado.
+`state.json` temporário no `%TEMP%`; nada do sistema fica alterado. `Test-Gui`
+monta uma grade descartável e valida filtro por categoria e seleção por preset.
 
 ## Adicionar um ajuste
 

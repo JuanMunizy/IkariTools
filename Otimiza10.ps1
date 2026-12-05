@@ -35,6 +35,7 @@ if ($requiresAdmin -and -not (Test-IsAdmin) -and -not $NoElevate -and -not $Elev
     $arguments = @(
         '-NoProfile',
         '-ExecutionPolicy', 'Bypass',
+        '-WindowStyle', 'Hidden',
         '-File', "`"$PSCommandPath`"",
         '-Mode', $Mode,
         '-Preset', $Preset,

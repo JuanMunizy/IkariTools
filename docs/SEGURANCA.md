@@ -53,7 +53,9 @@ precisam ser marcados manualmente. Feche programas antes de limpar `%TEMP%`.
 
 ## Ponto de restauração
 
-A GUI tenta criar um ponto antes de aplicar. Isso pode falhar se:
+A GUI tenta criar um ponto antes de aplicar quando a opção **Criar ponto de
+restauração antes de aplicar** está marcada (padrão). Se você desmarcar, o
+backup em `state.json` continua sendo feito. O ponto pode falhar se:
 
 - o System Restore estiver desativado;
 - já existir um ponto criado nas últimas 24 horas;

@@ -2,4 +2,5 @@ state.json
 state.json.*
 logs/
 backups/
+dist/
 *.log
